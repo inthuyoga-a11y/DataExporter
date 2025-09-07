@@ -113,7 +113,7 @@ namespace DataExporter.Controllers
         /// <summary>
         /// Exports policies and their notes between the specified dates.
         /// </summary>
-        [HttpPost("ExportPolicies")]
+        [HttpGet("ExportPolicies")]
         public async Task<IActionResult> ExportData([FromQuery] DateTime startDate, [FromQuery] DateTime endDate)
         {
             // Validate the input dates

@@ -10,22 +10,22 @@ It also provides a way to query and map the data to a format an external system 
 
 ## API Endpoints
 
-### 1. `GET /api/policies/{id}`
+### 1. `GET /policies/{id}`
 
 - Returns a single policy by ID, including its associated notes.
 - Logic errors in this endpoint and in the service function `ReadPolicyAsync` were identified and fixed. Improvements include better error handling, null checks, and optimized data retrieval.
 
-### 2. `GET /api/policies`
+### 2. `GET /policies`
 
 - Returns all existing policies, including their notes.
 
-### 3. `POST /api/policies`
+### 3. `POST /policies`
 
 - Creates a new policy from the provided DTO.
 - Returns the created policy as a read DTO if successful.
 - Handles validation for adding policies and reporting issues in the request.
 
-### 4. `GET /api/export?startDate={startDate}&endDate={endDate}`
+### 4. `GET /ExportPolicies?startDate={startDate}&endDate={endDate}`
 
 - Returns all policies whose start dates fall within the given range.
 - Includes all notes associated with the selected policies.
@@ -55,10 +55,10 @@ You can test the API using **Postman**.
 
 1. Open Postman and create a new collection for DataExporter.
 2. Add requests for each endpoint:
-    - `GET /api/policies` to retrieve all policies.
-    - `GET /api/policies/{id}` to retrieve a specific policy.
-    - `POST /api/policies` to create a new policy (use a suitable JSON body).
-    - `GET /api/ExportPolicies?startDate={startDate}&endDate={endDate}` to export policies in a date range.
+    - `GET /policies` to retrieve all policies.
+    - `GET /policies/{id}` to retrieve a specific policy.
+    - `POST /policies` to create a new policy (use a suitable JSON body).
+    - `GET /ExportPolicies?startDate={startDate}&endDate={endDate}` to export policies in a date range.
 3. Set the request type and URL for each endpoint.
 4. For POST requests, use the “Body” tab and select “raw” > “JSON” format for your data.
 5. Send requests and verify the response data in the Postman interface.
